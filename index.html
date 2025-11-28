@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxia Ultra para Alondra</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    #space {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        perspective: 1200px;
+        overflow: hidden;
+    }
+
+    /* Nebulosas 3D */
+    .nebula {
+        position: absolute;
+        width: 2600px;
+        height: 2600px;
+        top: 50%; left: 50%;
+        border-radius: 50%;
+        transform-style: preserve-3d;
+        background: radial-gradient(circle, rgba(255,255,255,0.25), rgba(0,0,50,0) 75%);
+        filter: blur(120px) brightness(1.7);
+        animation: nebulaSpin 60s linear infinite;
+    }
+    .nebula:nth-child(2) {
+        background: radial-gradient(circle, rgba(160,80,255,0.35), transparent 75%);
+        animation-duration: 85s;
+    }
+
+    @keyframes nebulaSpin {
+        from { transform: translate(-50%, -50%) rotateZ(0deg) rotateX(40deg); }
+        to   { transform: translate(-50%, -50%) rotateZ(360deg) rotateX(40deg); }
+    }
+
+    /* Sol */
+    #sun {
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(white, #ffffff80, #ffffff20, transparent);
+        border-radius: 50%;
+        filter: blur(4px) drop-shadow(0 0 60px white);
+        animation: sunPulse 5s infinite ease-in-out;
+    }
+
+    @keyframes sunPulse {
+        0%,100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.25); }
+    }
+
+    /* NOMBRE - AHORA COLOR VIOLETA */
+    #sunName {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 42px;
+        font-weight: bold;
+        color: #c165ff;
+        text-shadow: 0 0 20px #c165ff, 0 0 40px white;
+        animation: glowName 3s infinite ease-in-out;
+    }
+
+    @keyframes glowName {
+        0%,100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    /* ÓRBITAS */
+    .orbit {
+        position: absolute;
+        border-radius: 50%;
+        top: 50%; left: 50%;
+        transform-style: preserve-3d;
+        border: 2px solid rgba(255,255,255,0.25);
+        animation: orbitSpin 30s infinite linear;
+    }
+
+    @keyframes orbitSpin {
+        from { transform: translate(-50%, -50%) rotateX(75deg) rotate(0deg); }
+        to   { transform: translate(-50%, -50%) rotateX(75deg) rotate(360deg); }
+    }
+
+    /* Palabras sobre la órbita */
+    .orbitWord {
+        position: absolute;
+        color: white;
+        font-size: 20px;
+        white-space: nowrap;
+        text-shadow: 0 0 10px white;
+        transform-origin: center;
+    }
+
+    /* Cometa */
+    #comet {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 20px white, -20px 0 40px rgba(0,150,255,0.8);
+        animation: cometFly 14s infinite linear;
+    }
+
+    @keyframes cometFly {
+        0% { top: 120%; left: -20%; }
+        100% { top: -20%; left: 120%; }
+    }
+
+    /* Botón */
+    #secretBtn {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        background: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        color: black;
+        box-shadow: 0 0 30px white;
+        animation: glowBtn 2s infinite alternate;
+    }
+
+    @keyframes glowBtn {
+        from { box-shadow: 0 0 15px white; }
+        to   { box-shadow: 0 0 35px white; }
+    }
+
+    /* Mensaje final */
+    #cinematic {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: black;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        font-size: 34px;
+        padding: 30px;
+        transition: opacity 2.5s;
+    }
+</style>
+</head>
+<body>
+
+<div id="space">
+    <div class="nebula"></div>
+    <div class="nebula"></div>
+</div>
+
+<div id="sun"></div>
+<div id="sunName">mi bomboncito 🥺 Te amooo</div>
+
+<div id="comet"></div>
+
+<button id="secretBtn">surprendre 💫</button>
+
+<div id="cinematic">💖 feliz 912 horas mi bomboncito dulce 💖</div>
+
+<script>
+/* PALABRAS ACOGEDAS EN ÓRBITAS */
+const palabras = [
+    "Eres mi universo🌠",
+    "Mi luz🌟",
+    "Mi alegría😊",
+    "Mi constelación favorita✨",
+    "Te amo❤️",
+    "Eres única🥺",
+    "Mi siempre💕",
+    "Mi amor eterno🫡",
+    "Tu sonrisa ilumina mi vida😁",
+    "Mi magia✨",
+    "Mi cielo",
+    "Mi estrellita💫",
+    "me gusta tu cintura😋",
+    "me gusta que eres abrazable😽",
+    "me encanta tu aroma tan dulce🫠",
+    "estoy para ti 24/7🤠",
+    "mi amour",
+    "ma demoiselle",
+    "ya casémonos y seamos felices🫣"
+];
+
+const space = document.getElementById("space");
+
+/* CREAR ÓRBITAS CON PALABRAS */
+const orbitSizes = [380, 520, 660];  
+
+for (let i = 0; i < orbitSizes.length; i++) {
+    const orbit = document.createElement("div");
+    orbit.className = "orbit";
+    orbit.style.width = orbitSizes[i] + "px";
+    orbit.style.height = orbitSizes[i] + "px";
+    orbit.style.animationDuration = (20 + i * 10) + "s";
+
+    /* palabras sobre la órbita */
+    const count = 6; 
+    for (let j = 0; j < count; j++) {
+        const word = document.createElement("div");
+        word.className = "orbitWord";
+        word.innerText = palabras[(i * 4 + j) % palabras.length];
+
+        const angle = (360 / count) * j;
+        const radius = orbitSizes[i] / 2;
+
+        const x = radius * Math.cos(angle * Math.PI / 180);
+        const y = radius * Math.sin(angle * Math.PI / 180);
+
+        word.style.left = (x + orbitSizes[i]/2) + "px";
+        word.style.top  = (y + orbitSizes[i]/2) + "px";
+
+        orbit.appendChild(word);
+    }
+
+    space.appendChild(orbit);
+}
+
+/* MENSAJE SECRETO */
+document.getElementById("secretBtn").onclick = () => {
+    document.getElementById("cinematic").style.opacity = 1;
+};
+</script>
+</body>
+</html>
